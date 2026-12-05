@@ -1,0 +1,112 @@
+{
+  "manifest_version": "0.3",
+  "name": "anicraft-mcp-server",
+  "version": "1.0.0",
+  "display_name": "AniCraft Bridge",
+  "description": "Make 2D animations with the AniCraft app installed on Windows, macOS or Linux: layers of shapes and text with eased keyframe tweens, edits of .anicraft and Animate .fla files, and export to GIF, MP4, WebM, animated PNG / WebP, HTML, Lottie and sprite sheets. Not affiliated with AniCraft or Storytold.",
+  "long_description": "Animate with the AniCraft you already have installed on Windows, macOS or Linux (tested with 0.3.0 on Windows 11), the open-source, Animate-class 2D animation studio.\n\n- **Create** animations: a stage (size, frame rate, colour) and layers of rectangles, ellipses, stars, polygons, lines, SVG paths and text, each with keyframes that move, scale, rotate and fade it with eased tweens (Quad, Cubic, Back, Bounce, Elastic...).\n- **Edit** existing .anicraft documents and Animate .fla / .xfl files: stage, add, delete, rename, hide or show layers, or run any command.\n- **Export** to GIF, MP4, WebM, animated PNG and WebP, a self-contained HTML page, Lottie JSON, a frame as PNG or SVG, PNG or SVG sequences and sprite sheets.\n- **Look** at any frame as a picture, and read the layers, keyframes and tweens of a document.\n- **Advanced**: run any of AniCraft's engine commands and open animations in the AniCraft app.\n\nThe connector drives AniCraft's own headless engine (anicraft-cli), confined to a private temporary folder for each job. Everything runs locally with no network access; originals are only read and files are never overwritten unless you ask. AniCraft is an open-source project by Storytold; this connector is not affiliated with or endorsed by them.",
+  "author": {
+    "name": "Jhon Supelano",
+    "url": "https://github.com/jhonsu01"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/jhonsu01/anicraft-mcp-server"
+  },
+  "homepage": "https://github.com/jhonsu01/anicraft-mcp-server",
+  "support": "https://github.com/jhonsu01/anicraft-mcp-server/issues",
+  "icon": "icon.png",
+  "server": {
+    "type": "node",
+    "entry_point": "dist/bundle.cjs",
+    "mcp_config": {
+      "command": "node",
+      "args": [
+        "${__dirname}/dist/bundle.cjs"
+      ],
+      "env": {
+        "ANICRAFT_DIR": "${user_config.anicraft_dir}",
+        "ANICRAFT_CLI": "${user_config.anicraft_cli}"
+      }
+    }
+  },
+  "user_config": {
+    "anicraft_dir": {
+      "type": "directory",
+      "title": "AniCraft folder",
+      "description": "Install folder of AniCraft (or AniCraft.app on macOS). Leave empty to auto-detect: C:\\Program Files\\AniCraft, C:\\Program Files\\ArtCraft\\AniCraft, /Applications/AniCraft.app, /usr/bin, /opt/anicraft or PATH.",
+      "required": false
+    },
+    "anicraft_cli": {
+      "type": "file",
+      "title": "anicraft-cli executable (optional)",
+      "description": "Only if anicraft-cli is somewhere else, e.g. where you unzipped it.",
+      "required": false
+    }
+  },
+  "compatibility": {
+    "platforms": [
+      "win32",
+      "darwin",
+      "linux"
+    ],
+    "runtimes": {
+      "node": ">=20.0.0"
+    }
+  },
+  "tools": [
+    {
+      "name": "create_animation",
+      "description": "Animate shapes and text with keyframes and eased tweens"
+    },
+    {
+      "name": "edit_animation",
+      "description": "Change the stage and layers of an animation and save a copy"
+    },
+    {
+      "name": "export_animation",
+      "description": "Export to GIF, MP4, WebM, APNG, WebP, HTML, Lottie, frames, sprites"
+    },
+    {
+      "name": "render_frames",
+      "description": "Pictures of frames of an animation"
+    },
+    {
+      "name": "get_animation_info",
+      "description": "Stage, frame rate, layers, keyframes, tweens and library"
+    },
+    {
+      "name": "list_anicraft_catalog",
+      "description": "Engine commands, shapes, eases, templates and formats"
+    },
+    {
+      "name": "run_anicraft_commands",
+      "description": "Run any AniCraft engine command on a new or opened animation"
+    },
+    {
+      "name": "open_in_anicraft",
+      "description": "Open animations in the AniCraft app"
+    },
+    {
+      "name": "get_anicraft_status",
+      "description": "Check the AniCraft installation, version and commands"
+    }
+  ],
+  "keywords": [
+    "anicraft",
+    "animation",
+    "animate",
+    "2d",
+    "gif",
+    "lottie",
+    "mp4",
+    "tween",
+    "keyframes",
+    "fla",
+    "windows",
+    "macos",
+    "linux"
+  ],
+  "license": "Apache-2.0",
+  "documentation": "https://github.com/jhonsu01/anicraft-mcp-server#readme"
+}
