@@ -1,6 +1,6 @@
 {
   "name": "anicraft-mcp-server",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "MCP server for AniCraft: layers of shapes and text with eased keyframe tweens, edits of .anicraft and Animate .fla files, and export to GIF, MP4, WebM, animated PNG / WebP, HTML, Lottie and sprite sheets, with AniCraft's own engine, from Claude (Windows, macOS, Linux).",
   "type": "module",
   "main": "dist/index.js",

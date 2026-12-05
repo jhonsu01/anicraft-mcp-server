@@ -163,7 +163,7 @@ claude mcp add anicraft -- node "$PWD/dist/bundle.cjs"
 ```bash
 npm run build       # TypeScript + бандл в одном файле (dist/bundle.cjs)
 npm test            # модульные тесты (логика путей Windows, macOS и Linux)
-npm run test:e2e    # 22 сквозных проверок через настоящий MCP stdio (синтетические анимации)
+npm run test:e2e    # 26 сквозных проверок через настоящий MCP stdio (синтетические анимации)
 npm run pack:mcpb   # anicraft-mcp-server.mcpb
 npm run pack:codex  # zip плагина для Codex / DeepSeek Harness
 ```

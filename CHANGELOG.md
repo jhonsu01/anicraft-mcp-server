@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.0.1] - 2026-12-05
+### Fixed
+- `run_anicraft_commands`: a save or export command aimed at a file that already exists is refused unless `overwrite: true` (files written earlier in the same job can still be saved again). Folders are refused as command inputs.
+- The render tool is marked as a tool that can write files (it saves PNG files when `save` is true).
+- Input files given one by one are checked against the supported types too, not only the files found in a folder.
+### Verified
+- AniCraft 0.3.0 on Windows 11 and Debian 12 (Docker): 26/26 end-to-end checks each; 11 unit tests.
+
 ## [1.0.0] - 2026-12-05
 ### Added
 - First release: 9 tools over AniCraft's headless engine (`anicraft-cli mcp`) for Windows, macOS and Linux: `create_animation`, `edit_animation`, `export_animation`, `render_frames`, `get_animation_info`, `list_anicraft_catalog`, `run_anicraft_commands`, `open_in_anicraft`, `get_anicraft_status`.

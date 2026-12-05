@@ -155,6 +155,7 @@ async function extend(s: AniCraftSession, layers: number[], frames: number): Pro
 
 export async function saveAll(s: AniCraftSession, base: SaveBase, formats: string[], o: { scale?: number; from?: number; to?: number; frame?: number; loop?: boolean } = {}): Promise<unknown[]> {
   const out: unknown[] = [];
+  s.overwrite = !!base.overwrite;
   const b = { ...base, exts: Object.values(EXT).filter(Boolean) };
   const range = { ...(o.from !== undefined ? { from: o.from } : {}), ...(o.to !== undefined ? { to: o.to } : {}) };
   const scale = o.scale !== undefined ? { scale: o.scale } : {};
@@ -387,7 +388,7 @@ export function registerAnimationTools(server: McpServer): void {
         save: z.boolean().default(false),
         ...outputSchema,
       },
-      annotations: READ,
+      annotations: WRITE,
     },
     async (args) => {
       try {
